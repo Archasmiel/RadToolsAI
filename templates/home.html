@@ -1,0 +1,273 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+    <!-- Favicon -->
+    <link href="{{ url_for('static', filename='img/favicon.ico') }}" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/fonts-libre-baskerville-open-sans.css') }}">
+
+    <!-- Icon Font Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap-icons_v1.10.5.min.css') }}">
+
+    <!-- Libraries Stylesheet -->
+    <link href="{{ url_for('static', filename='lib/animate/animate.min.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='lib/owlcarousel/assets/owl.carousel.min.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='lib/lightbox/css/lightbox.min.css') }}" rel="stylesheet">
+
+    <!-- Spinner Start -->
+    <div id="spinner" class="show bg-white position-fixed top-50 start-50 translate-middle d-flex align-items-center justify-content-center w-100 vh-100">
+        <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;"></div>
+    </div>
+    <!-- Spinner End -->
+
+    <!-- Carousel Start -->
+    <div class="container-fluid px-0 mb-5">
+        <div id="header-carousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img class="d-block w-100" src="{{ url_for('static', filename='img/carousel-1.svg') }}" alt="Image">
+                    <div class="carousel-caption">
+                        <div class="container">
+                            <div class="row justify-content-start">
+                                <div class="col-lg-8 text-start">
+                                    <h1 class="display-1 text-white mb-5 animated slideInRight">Welcome to RadTools.AI</h1>
+                                    {% if current_user.is_authenticated %}
+                                        <a href="{{ url_for('modules') }}" class="btn btn-secondary rounded-pill py-3 px-5 animated slideInRight">Explore More</a>
+                                    {% else %}
+                                        <a href="{{ url_for('login') }}" class="btn btn-secondary rounded-pill py-3 px-5 animated slideInRight">Explore More</a>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img class="d-block w-100" src="{{ url_for('static', filename='img/carousel-2.svg') }}" alt="Image">
+                    <div class="carousel-caption">
+                        <div class="container">
+                            <div class="row justify-content-end">
+                                <div class="col-lg-8 text-end">
+                                    <h1 class="display-1 text-white mb-5 animated slideInRight">Service for radiologists</h1>
+                                    {% if current_user.is_authenticated %}
+                                        <a href="{{ url_for('modules') }}" class="btn btn-secondary rounded-pill py-3 px-5 animated slideInRight">Explore More</a>
+                                    {% else %}
+                                        <a href="{{ url_for('login') }}" class="btn btn-secondary rounded-pill py-3 px-5 animated slideInRight">Explore More</a>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#header-carousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#header-carousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+    </div>
+    <!-- Carousel End -->
+
+    <!-- Features Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
+                    <h1 class="mb-4">Artificial intelligence in radiology</h1>
+                    <p class="mb-4">Artificial Intelligence in radiology enhances diagnostic accuracy, speeds up image analysis, reduces workload for radiologists, and minimizes human error, leading to better patient outcomes.</p>
+                    <p><i class="fa fa-check text-primary me-3"></i>Increased diagnostic accuracy</p>
+                    <p><i class="fa fa-check text-primary me-3"></i>Faster image analysis</p>
+                    <p><i class="fa fa-check text-primary me-3"></i>Using AI can reduce the workload of radiologists by up to 70%, allowing them to focus on complex cases and improve patient care.</p>
+                    <p><i class="fa fa-check text-primary me-3"></i>Minimized human error</p>
+                    {% if current_user.is_authenticated %}
+                        <a href="{{ url_for('modules') }}" class="btn btn-explore text-white rounded-pill py-3 px-5">Explore More</a>
+                    {% else %}
+                        <a href="{{ url_for('login') }}" class="btn btn-explore text-white rounded-pill py-3 px-5">Explore More</a>
+                    {% endif %}
+                </div>
+                    <div class="col-lg-6">
+                        <div class="rounded overflow-hidden">
+                            <div class="row g-0">
+                                <div class="col-sm-6 wow fadeIn" data-wow-delay="0.1s">
+                                    <div class="d-flex flex-column justify-content-center align-items-center text-center bg-info py-5 px-4 fixed-height" style="min-height: 250px;">
+                                        <h1 class="display-6 text-white mb-0" data-toggle="counter-up" style="font-size: 3rem;">1000</h1>
+                                        <span class="fs-5 fw-semi-bold text-white-custom">times faster than a human</span>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6 wow fadeIn" data-wow-delay="0.3s">
+                                    <div class="d-flex flex-column justify-content-center align-items-center text-center py-5 px-4 fixed-height" style="background-color: #40E0D0; min-height: 250px;">
+                                        <div class="d-flex justify-content-center align-items-center">
+                                            <h1 class="display-6 text-white mb-0" data-toggle="counter-up" style="font-size: 3rem;">70</h1>
+                                            <h1 class="display-6 text-white mb-0" style="font-size: 3rem;">%</h1>
+                                        </div>
+                                        <span class="fs-5 fw-semi-bold text-white-custom">reducing radiologists' workload</span>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6 wow fadeIn" data-wow-delay="0.5s">
+                                    <div class="d-flex flex-column justify-content-center align-items-center text-center py-5 px-4 fixed-height" style="background-color: #40E0D0; min-height: 250px;">
+                                        <div class="d-flex justify-content-center align-items-center">
+                                            <h1 class="display-6 text-white mb-0" data-toggle="counter-up" style="font-size: 3rem;">40</h1>
+                                            <h1 class="display-6 text-white mb-0" style="font-size: 3rem;">%</h1>
+                                        </div>
+                                        <span class="fs-5 fw-semi-bold text-white-custom">decrease in number of errors</span>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6 wow fadeIn" data-wow-delay="0.7s">
+                                    <div class="d-flex flex-column justify-content-center align-items-center text-center bg-info py-5 px-4 fixed-height" style="background-color: #40E0D0; min-height: 250px;">
+                                        <div class="d-flex justify-content-center align-items-center">
+                                            <h1 class="display-6 text-white mb-0" data-toggle="counter-up" style="font-size: 3rem;">99</h1>
+                                            <h1 class="display-6 text-white mb-0" style="font-size: 3rem;">%</h1>
+                                        </div>
+                                        <span class="fs-5 fw-semi-bold text-white-custom">is the accuracy AI can achieve</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+            </div>
+        </div>
+    </div>
+    <!-- Features End -->
+
+
+    <!-- About Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-5 align-items-end">
+            <div class="col-lg-6">
+                <div class="row g-2">
+                    <div class="col-6 position-relative wow fadeIn" data-wow-delay="0.7s">
+                        <div class="about-experience bg-info rounded py-5 px-4">
+                            <h1 class="display-1 mb-0 text-white">3D</h1>
+                            <small class="fs-5 fw-bold text-white">High quality</small>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <img class="img-fluid rounded" src="{{ url_for('static', filename='img/service-1.webp') }}">
+                    </div>
+                    <div class="col-6">
+                        <img class="img-fluid rounded" src="{{ url_for('static', filename='img/service-2.webp') }}">
+                    </div>
+                    <div class="col-6">
+                        <img class="img-fluid rounded" src="{{ url_for('static', filename='img/service-3.webp') }}">
+                    </div>
+                </div>
+            </div>
+
+                <div class="col-lg-6 wow fadeIn" data-wow-delay="0.5s">
+                    <h1 class="mb-4">Advantages of 3D Printing in Medicine</h1>
+                    <p class="mb-4">3D printing in medicine offers numerous benefits, including the ability to create customized implants and prosthetics, accelerate the production of medical devices, and enhance surgical planning with accurate anatomical models. It also reduces material waste and allows for rapid prototyping, ultimately improving patient outcomes and lowering healthcare costs.</p>
+                    <div class="row g-5 pt-2 mb-5">
+                        <div class="col-sm-6">
+                            <h5 class="mb-3">Customized Solutions</h5>
+                            <span>Personalized implants and prosthetics tailored to individual patient needs.</span>
+                        </div>
+                        <div class="col-sm-6">
+                            <h5 class="mb-3">Accelerated Production</h5>
+                            <span>Rapid development and production of medical devices and surgical tools.</span>
+                        </div>
+                    </div>
+                <a class="btn btn-explore text-white rounded-pill py-3 px-5" href="">Explore More</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- About End -->
+
+    <!-- Banner Start -->
+    <div class="container-fluid banner my-5 py-5" data-parallax="scroll" data-image-src="{{ url_for('static', filename='img/banner.svg') }}">
+        <div class="container py-5 d-flex justify-content-center align-items-center">
+            <h1 class="text-white text-center display-4 text-stroke">Our mission is to make work of radiologists easier</h1>
+        </div>
+    </div>
+
+    <style>
+        .text-stroke {
+            text-shadow:
+                -1px -1px 0 #000,
+                 1px -1px 0 #000,
+                -1px  1px 0 #000,
+                 1px  1px 0 #000;
+        }
+    </style>
+
+
+        <style>
+        .text-white-custom {
+            color: white;
+        }
+    </style>
+    <!-- Banner End -->
+
+    <!-- Service Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="text-center mx-auto pb-4 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 500px;">
+                <h1 class="mb-5">Services That We Offer For Entrepreneurs</h1>
+            </div>
+            <div class="row gy-5 gx-4">
+                <div class="col-lg-6 col-md-6 pt-5 wow fadeInUp" data-wow-delay="0.1s">
+                    <!-- Ссылка оборачивает всю карточку -->
+                    <a href="{% if current_user.is_authenticated %}{{ url_for('modules') }}{% else %}{{ url_for('login') }}{% endif %}" style="text-decoration: none;">
+                        <div class="service-item d-flex h-100">
+                            <div class="service-img">
+                                <img class="img-fluid" src="{{ url_for('static', filename='img/hand.webp') }}" alt="">
+                            </div>
+                            <div class="service-text p-5 pt-0">
+                                <div class="service-icon">
+                                    <img class="img-fluid rounded-circle" src="{{ url_for('static', filename='img/hand.webp') }}" alt="">
+                                </div>
+                                <h5 class="mb-3">AI Modules</h5>
+                                <p class="mb-4">Explore Our AI Modules: Discover the advanced AI modules developed by us on our website. Our solutions include precise bone age estimation, detailed pneumothorax segmentation, and much more. Dive into the future of medical imaging and see how our technology can enhance your diagnostic capabilities.</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-lg-6 col-md-6 pt-5 wow fadeInUp" data-wow-delay="0.3s">
+                    <!-- Ссылка оборачивает всю карточку -->
+                    <a href="#" style="text-decoration: none;">
+                        <div class="service-item d-flex h-100">
+                            <div class="service-img">
+                                <img class="img-fluid" src="{{ url_for('static', filename='img/service-2.webp') }}" alt="">
+                            </div>
+                            <div class="service-text p-5 pt-0">
+                                <div class="service-icon">
+                                    <img class="img-fluid rounded-circle" src="{{ url_for('static', filename='img/service-2.webp') }}" alt="">
+                                </div>
+                                <h5 class="mb-3">3D Print</h5>
+                                <p class="mb-4">Experience the Future of 3D Printing: Unlock the potential of cutting-edge 3D printing technology with our services. Whether you're looking to create custom prototypes, detailed models, or innovative designs, our advanced 3D printing solutions deliver exceptional quality and precision. Explore how our expertise in 3D printing can bring your ideas to life and revolutionize your production process.</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Service End -->
+
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square rounded-circle back-to-top"><i class="bi bi-arrow-up"></i></a>
+{% endblock %}
+
+{% block scripts %}
+    <!-- JavaScript Libraries -->
+    <script src="{{ url_for('static', filename='lib/wow/wow.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='lib/easing/easing.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='lib/waypoints/waypoints.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='lib/owlcarousel/owl.carousel.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='lib/counterup/counterup.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='lib/parallax/parallax.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='lib/lightbox/js/lightbox.min.js') }}"></script>
+
+    <!-- Template Javascript -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% endblock %}

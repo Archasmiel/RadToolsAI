@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Bone Age{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/boneage.css') }}">
+
+<div class="boneage_form">
+    <h1>Bone Age</h1>
+    <form id="boneage-form" method="POST" enctype="multipart/form-data">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+
+        <!-- Styled file selection button -->
+        <div class="file-container">
+            <label for="file" class="file-label">Upload hand X-ray...</label>
+            <input type="file" id="file" name="file" accept="image/jpeg, image/png, application/dicom, .dcm, application/octet-stream" required onchange="updateFileName()">
+        </div>
+
+        <!-- Fields for selecting the patient's birth date and scan date -->
+        <div class="date-fields">
+            <div class="form-group centered-form-group">
+                <label for="birth_date">Date of Birth</label>
+                <input type="date" id="birth_date" name="birth_date" value="{{ request.form.birth_date }}" required>
+            </div>
+
+            <div class="form-group centered-form-group">
+                <label for="scan_date">Date of Scan</label>
+                <input type="date" id="scan_date" name="scan_date" value="{{ request.form.scan_date }}" required>
+            </div>
+        </div>
+
+        <!-- Gender selection buttons -->
+        <div class="slider-container">
+            <label for="female" class="gender-switch" onclick="setGender('female')">
+                <input type="radio" class="gender-switch-input" id="female" name="gender" value="female" {% if request.form.gender == 'female' %}checked{% endif %}>
+                <span class="gender-switch-label">Female</span>
+            </label>
+            <label for="male" class="gender-switch" onclick="setGender('male')">
+                <input type="radio" class="gender-switch-input" id="male" name="gender" value="male" {% if request.form.gender == 'male' %}checked{% endif %}>
+                <span class="gender-switch-label">Male</span>
+            </label>
+        </div>
+
+        <div class="button-container">
+            <input type="submit" name="predict_and_report" value="Generate report">
+        </div>
+
+        <!-- Element to display upload status -->
+        <div id="upload-status">
+            <p>Image uploaded successfully!</p>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script type="text/javascript">
+    var csrf_token = "{{ csrf_token() }}"; // Передаем CSRF-токен в JavaScript файл
+</script>
+<script src="{{ url_for('static', filename='js/boneage.js') }}"></script>
+{% endblock %}

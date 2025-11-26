@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header bg-dark text-white">
+                        <h5 class="card-title mb-0">Login</h5>
+                    </div>
+                    <div class="card-body">
+                        <form method="POST" id="login-form">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                            <input type="hidden" id="g-recaptcha-response" name="g-recaptcha-response">
+
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="email" class="form-control" name="email" id="email" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="password" class="form-label">Password</label>
+                                <div class="input-group">
+                                    <input type="password" class="form-control" name="password" id="password" required>
+                                    <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                                        <i class="fa-solid fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <button type="submit" class="g-recaptcha btn btn-dark mt-3"
+                                    data-sitekey="{{ site_key }}"
+                                    data-callback="onSubmit"
+                                    data-action="submit">Login</button>
+                        </form>
+                        <hr>
+                        <div class="text-center">
+                            <a href="{{ url_for('reset_password_request') }}">Forgot your password?</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/password_visibility.js') }}"></script>
+<script src="{{ url_for('static', filename='js/recaptcha.js') }}"></script>
+<script>
+    // Функция для отправки reCAPTCHA токена
+    function onSubmit(token) {
+        document.getElementById('g-recaptcha-response').value = token;
+        document.getElementById('login-form').submit();
+    }
+
+    // Инициализируем reCAPTCHA
+    initializeRecaptcha("{{ site_key }}");
+</script>
+{% endblock %}

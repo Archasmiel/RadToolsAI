@@ -1,0 +1,4 @@
+pip install flask flask_sqlalchemy flask_bcrypt flask_login
+pip install flask-migrate
+pip install docx2pdf
+python.exe -m pip install --upgrade pip

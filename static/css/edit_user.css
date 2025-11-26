@@ -1,0 +1,49 @@
+/* admin.css или другой файл стилей, который подключен на этой странице */
+
+/* Стили для формы редактирования */
+.form-group label {
+    font-weight: bold;
+    color: #333;
+}
+
+.form-control {
+    border-radius: 0.25rem;
+    border-color: #ced4da;
+}
+
+.form-check-input {
+    transform: scale(1.3); /* Увеличиваем размер чекбокса */
+    margin-right: 10px;
+}
+
+.form-check-label {
+    color: #495057;
+}
+
+/* Стили для кнопки */
+.btn-dark {
+    background-color: #343a40;
+    border-color: #343a40;
+    font-size: 1rem;
+    padding: 0.5rem 1rem;
+    border-radius: 0.25rem;
+    transition: background-color 0.2s, transform 0.2s;
+    color: #fff;
+}
+
+.btn-dark:hover {
+    background-color: #23272b;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    font-size: 1rem;
+    padding: 0.5rem 1rem;
+    border-radius: 0.25rem;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.btn-secondary:hover {
+    background-color: #6c757d;
+    transform: translateY(-2px);
+}

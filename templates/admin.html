@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}Admin{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+
+<div class="container mt-4">
+    <ul class="nav nav-tabs" id="adminTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+            <a class="nav-link active" id="users-tab" data-bs-toggle="tab" href="#users" role="tab" aria-controls="users" aria-selected="true">Users</a>
+        </li>
+        <li class="nav-item" role="presentation">
+            <a class="nav-link" id="research-log-tab" data-bs-toggle="tab" href="#research-log" role="tab" aria-controls="research-log" aria-selected="false">Research Log</a>
+        </li>
+    </ul>
+    <div class="tab-content" id="adminTabsContent">
+        <div class="tab-pane fade show active" id="users" role="tabpanel" aria-labelledby="users-tab">
+            <div class="table-responsive border mt-4">
+                <table class="table table-bordered table-light table-striped table-hover">
+                    <thead class="thead-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Username</th>
+                            <th>Email</th>
+                            <th>Admin</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for user in users %}
+                            <tr>
+                                <td>{{ user.id }}</td>
+                                <td>{{ user.username }}</td>
+                                <td>{{ user.email }}</td>
+                                <td>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" disabled {% if user.is_admin %}checked{% endif %}>
+                                        <label class="form-check-label">Admin</label>
+                                    </div>
+                                </td>
+                                <td>
+                                    <a href="{{ url_for('edit_user', user_id=user.id) }}" class="btn btn-warning btn-sm">Edit</a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="tab-pane fade" id="research-log" role="tabpanel" aria-labelledby="research-log-tab">
+            <div class="table-responsive border mt-4">
+                <table class="table table-bordered table-light table-striped table-hover">
+                    <thead class="thead-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Username</th>
+                            <th>Date</th>
+                            <th>Research Name</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for log in research_logs %}
+                            <tr>
+                                <td>{{ log.id }}</td>
+                                <td>{{ log.username }}</td>
+                                <td>{{ log.date }}</td>
+                                <td>{{ log.research_name }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <div class="mt-4">
+                <canvas id="researchHistogram"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/chart.js') }}"></script>
+<script>
+    var researchNames = {{ research_names | tojson }};
+    var researchValues = {{ research_values | tojson }};
+</script>
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+{% endblock %}

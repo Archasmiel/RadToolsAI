@@ -1,0 +1,3 @@
+flask db init
+flask db migrate -m "Add {column} column to User"
+flask db upgrade

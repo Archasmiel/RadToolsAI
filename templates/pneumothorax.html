@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Pneumothorax segmentation{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pneumothorax.css') }}">
+
+<div class="pneumothorax_form">
+    <h1>Pneumothorax Segmentation</h1>
+    <form id="pneumothorax-form" method="POST" enctype="multipart/form-data">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+        <!-- Стилизация загрузки файла -->
+        <div class="form-group file-container">
+            <label class="file-label" for="file">Upload Chest X-Ray...</label>
+            <input type="file" id="file" name="file" accept="image/jpeg, image/png, .dcm" required onchange="updateFileName()">
+        </div>
+
+        <!-- Кнопка отправки -->
+        <div class="button-container">
+            <input type="submit" name="predict" value="Predict">
+        </div>
+
+        <!-- Статус загрузки -->
+        <div id="upload-status">
+            <p>{{ upload_status }}</p>
+        </div>
+
+        <!-- Вывод загруженных изображений и результатов предсказания -->
+        <div class="img-container">
+            {% if original_image_data %}
+                <div>
+                    <img src="data:image/jpeg;base64,{{ original_image_data }}" alt="Original Image">
+                </div>
+            {% endif %}
+
+            {% if mask_image_data %}
+                <div>
+                    <img src="data:image/jpeg;base64,{{ mask_image_data }}" alt="Mask Image">
+                </div>
+            {% endif %}
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/pneumothorax.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="{{ url_for('static', filename='img/icon.webp') }}" type="image/webp">
+
+    <title>{% block title %}Flask App{% endblock %}</title>
+
+    <!-- Bootstrap Styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap_v5.3.3.bungle.min.css') }}">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/font-awesome_6.5.1_all.min.css') }}">
+
+    <!-- Custom and Particles Styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/particles.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+
+    <!-- Particles JS -->
+    <script src="{{ url_for('static', filename='js/particles.min.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/particles.js') }}" defer></script>
+</head>
+<body>
+    <div id="particles-js"></div>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand ms-3" href="{{ url_for('index') }}">
+                <img src="{{ url_for('static', filename='img/logo.webp') }}" alt="Logo" style="height: 30px;" class="mr-3">
+                RadToolsAI
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarResponsive">
+                <ul class="navbar-nav ms-auto">
+                    {% if current_user.is_authenticated %}
+                        <li class="nav-item ms-2">
+                            <a class="nav-link btn btn-info text-white" href="{{ url_for('cabinet') }}">Cabinet</a>
+                        </li>
+                        <li class="nav-item ms-2">
+                            <a class="nav-link btn btn-info text-white" href="{{ url_for('modules') }}">Modules</a>
+                        </li>
+                        {% if current_user.is_admin %}
+                            <li class="nav-item ms-2">
+                                <a class="nav-link btn btn-info text-white" href="{{ url_for('admin') }}">Admin Panel</a>
+                            </li>
+                        {% endif %}
+                        <li class="nav-item ms-2">
+                            <a class="nav-link btn btn-danger text-white" href="{{ url_for('logout') }}">Logout</a>
+                        </li>
+                    {% else %}
+                        <li class="nav-item ms-2">
+                            <a class="nav-link btn btn-info text-white" href="{{ url_for('login') }}">Login</a>
+                        </li>
+                        <li class="nav-item ms-2">
+                            <a class="nav-link btn btn-info text-white" href="{{ url_for('register') }}">Register</a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid px-0 mx-0">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} mt-3">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </div>
+
+    {% block base_scripts %}
+        <script src="{{ url_for('static', filename='js/jquery-3.7.0.min.js') }}"></script>
+        <script src="{{ url_for('static', filename='js/bootstrap.bundle.min.js') }}"></script>
+        <script src="{{ url_for('static', filename='js/base.js') }}" defer></script>
+    {% endblock %}
+    {% block scripts %}{% endblock %}
+</body>
+</html>
